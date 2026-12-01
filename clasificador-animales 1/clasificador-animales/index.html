@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clasificador de Animales · Prolog</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>Clasificador de Animales</h1>
+      <p>Escribe un animal y un programa en Prolog deduce su alimentación, reproducción y clasificación biológica.</p>
+      <p id="estado" class="estado">Cargando el programa Prolog…</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Buscador -->
+    <section class="panel">
+      <form id="formBusqueda" class="buscador" autocomplete="off">
+        <input id="entrada" list="listaAnimales" type="text" placeholder="Ejemplo: vaca, águila, tiburón, ajolote..." aria-label="Nombre del animal" disabled>
+        <datalist id="listaAnimales"></datalist>
+        <button type="submit" disabled>Clasificar</button>
+      </form>
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- Exploración por filtros -->
+    <section class="panel">
+      <h2>Explorar por categoría</h2>
+      <div class="filtros">
+        <label>Alimentación <select id="filtroDieta" disabled></select></label>
+        <label>Reproducción <select id="filtroReproduccion" disabled></select></label>
+        <label>Clase <select id="filtroClase" disabled></select></label>
+      </div>
+      <p id="conteo" class="conteo"></p>
+      <div id="galeria" class="galeria"></div>
+    </section>
+
+    <!-- Consulta inversa -->
+    <section class="panel">
+      <h2>¿Quién come…?</h2>
+      <p class="ayuda">Consulta Prolog: <code id="metaQuienCome">?- quien_come(Alimento, Animales).</code></p>
+      <div class="filtros">
+        <label>Alimento <select id="selectAlimento" disabled></select></label>
+      </div>
+      <div id="resultadoConsulta" class="galeria"></div>
+    </section>
+
+    <!-- Consola Prolog -->
+    <section class="panel">
+      <h2>Consola Prolog</h2>
+      <p class="ayuda">Escribe cualquier consulta sobre el programa <code>animales.pl</code>. Las variables empiezan con mayúscula.</p>
+      <form id="formConsola" class="buscador consola-entrada" autocomplete="off">
+        <span class="prompt">?-</span>
+        <input id="entradaConsola" type="text" spellcheck="false" placeholder="dieta(X, piscivoro)." aria-label="Consulta Prolog" disabled>
+        <button type="submit" disabled>Ejecutar</button>
+      </form>
+      <div class="sugerencias">
+        <button class="chip" data-meta="dieta(vaca, D)." disabled>dieta(vaca, D).</button>
+        <button class="chip" data-meta="reproduccion(X, ovoviviparo)." disabled>reproduccion(X, ovoviviparo).</button>
+        <button class="chip" data-meta="come(X, insectos), es(X, ave)." disabled>come(X, insectos), es(X, ave).</button>
+        <button class="chip" data-meta="dieta(X, herbivoro), reproduccion(X, oviparo)." disabled>herbívoros ovíparos</button>
+        <button class="chip" data-meta="es(X, mamifero), \+ reproduccion(X, viviparo)." disabled>mamíferos no vivíparos</button>
+        <button class="chip" data-meta="identificar(tiburones, Id)." disabled>identificar(tiburones, Id).</button>
+      </div>
+      <div id="salidaConsola" class="salida-consola"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">Programación lógica (Prolog) y funcional (JavaScript) · Intérprete: Tau Prolog</div>
+  </footer>
+
+  <!-- Orden: intérprete Prolog → programa Prolog → utilidades funcionales → puente → interfaz -->
+  <script src="js/lib/tau-prolog/core.js"></script>
+  <script src="js/lib/tau-prolog/lists.js"></script>
+  <script src="js/programa_prolog.js"></script>
+  <script src="js/funcional.js"></script>
+  <script src="js/prolog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

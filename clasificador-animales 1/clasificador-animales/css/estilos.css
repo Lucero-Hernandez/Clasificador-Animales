@@ -1,0 +1,205 @@
+/* Paleta profesional: verdes y neutros */
+:root {
+  --fondo: #f3f5f4;
+  --superficie: #ffffff;
+  --primario: #1f5f4a;
+  --primario-oscuro: #163f33;
+  --texto: #1d2522;
+  --suave: #5d6b66;
+  --borde: #dfe5e2;
+  --herbivoro: #3d7a3a;
+  --carnivoro: #a63d32;
+  --omnivoro: #b7791f;
+  --insectivoro: #6b4f8a;
+  --piscivoro: #2f6f73;
+  --detritivoro: #7a5a3a;
+  --radio: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.contenedor { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+.encabezado {
+  background: linear-gradient(135deg, var(--primario-oscuro), var(--primario));
+  color: #fff;
+  padding: 36px 0 30px;
+  margin-bottom: 24px;
+}
+.encabezado h1 { font-size: 2rem; font-weight: 700; }
+.encabezado p { opacity: .9; margin-top: 6px; }
+
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.panel h2 { font-size: 1.25rem; color: var(--primario-oscuro); margin-bottom: 12px; }
+
+/* Buscador */
+.buscador { display: flex; gap: 10px; }
+.buscador input {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .2s;
+}
+.buscador input:focus { border-color: var(--primario); }
+button {
+  background: var(--primario);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: var(--primario-oscuro); }
+
+/* Ficha de resultado */
+.resultado:empty { display: none; }
+.resultado { margin-top: 20px; }
+.ficha {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  animation: aparecer .25s ease;
+}
+.ficha .emoji {
+  font-size: 4.5rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--fondo);
+  border-radius: var(--radio);
+  height: 120px;
+}
+.ficha h3 { font-size: 1.6rem; }
+.ficha h3::first-letter, .tarjeta .nombre::first-letter, .chip::first-letter { text-transform: uppercase; }
+.cientifico { font-style: italic; color: var(--suave); }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.etiqueta {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+.etiqueta.dieta { color: #fff; border: none; }
+.dieta-herbivoro { background: var(--herbivoro); }
+.dieta-carnivoro { background: var(--carnivoro); }
+.dieta-omnivoro { background: var(--omnivoro); }
+.dieta-insectivoro { background: var(--insectivoro); }
+.dieta-piscivoro { background: var(--piscivoro); }
+.dieta-detritivoro { background: var(--detritivoro); }
+
+.tabla { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .95rem; }
+.tabla th { text-align: left; color: var(--suave); font-weight: 600; width: 32%; padding: 6px 0; }
+.tabla td { padding: 6px 0; }
+.tabla tr + tr { border-top: 1px solid var(--borde); }
+
+.nota { margin-top: 12px; padding: 10px 14px; background: #fbf6ec; border-left: 4px solid var(--omnivoro); border-radius: 6px; font-size: .92rem; }
+
+.razonamiento { margin-top: 14px; }
+.razonamiento summary { cursor: pointer; font-weight: 600; color: var(--primario); }
+.razonamiento pre {
+  margin-top: 8px;
+  background: #1d2522;
+  color: #d9e6df;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: .82rem;
+  white-space: pre-wrap;
+}
+
+.mensaje { color: var(--suave); }
+.sugerencias { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  background: var(--fondo);
+  color: var(--primario-oscuro);
+  border: 1px solid var(--borde);
+  padding: 6px 14px;
+  font-size: .9rem;
+}
+.chip:hover { background: var(--borde); }
+
+/* Filtros y galería */
+.filtros { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+.filtros label { display: flex; flex-direction: column; font-size: .85rem; color: var(--suave); gap: 4px; }
+select {
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: .95rem;
+  min-width: 180px;
+  background: #fff;
+}
+.conteo, .ayuda { color: var(--suave); font-size: .9rem; margin-bottom: 12px; }
+code { background: var(--fondo); padding: 1px 6px; border-radius: 4px; }
+
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.tarjeta {
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+}
+.tarjeta:hover { transform: translateY(-2px); border-color: var(--primario); }
+.tarjeta .icono { font-size: 2rem; }
+.tarjeta .nombre { font-weight: 600; font-size: .92rem; }
+.tarjeta .sub { font-size: .78rem; color: var(--suave); }
+
+.pie { text-align: center; color: var(--suave); font-size: .85rem; padding: 10px 0 30px; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 600px) {
+  .ficha { grid-template-columns: 1fr; }
+  .buscador { flex-direction: column; }
+  button { padding: 12px; }
+}
+
+/* Estado de carga y consola Prolog */
+.estado { margin-top: 10px; font-size: .85rem; opacity: .85; }
+button:disabled, input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+.consola-entrada .prompt { align-self: center; font-family: Consolas, "Courier New", monospace; font-weight: 700; color: var(--primario); font-size: 1.1rem; }
+.consola-entrada input, [data-meta] { font-family: Consolas, "Courier New", monospace; }
+[data-meta] { font-size: .82rem; }
+[data-meta]::first-letter { text-transform: none; }
+.salida-consola:empty { display: none; }
+.salida-consola {
+  margin-top: 14px;
+  background: #1d2522;
+  color: #d9e6df;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: .85rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.linea { white-space: pre-wrap; }
+.linea.meta { color: #9fd3b8; margin-top: 8px; }
+.linea.meta:first-child { margin-top: 0; }
+.linea.falso { color: #e0b46a; }
+.linea.error { color: #f08c80; }
